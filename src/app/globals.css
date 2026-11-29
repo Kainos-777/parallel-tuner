@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+:root {
+  --chassis-bg: #0b0d10;
+  --chassis-panel: #14181f;
+  --chassis-elevated: #1c222b;
+  --crt-bg: #050809;
+  --amber-glow: #f59e0b;
+  --emerald-glow: #10b981;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  background-color: #090b0e;
+  color: #e5e7eb;
+  font-family: var(--font-sans), "Noto Sans KR", system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono), "JetBrains Mono", ui-monospace, monospace;
+}
+
+/* Brushed gunmetal hardware chassis */
+.chassis-surface {
+  background:
+    radial-gradient(circle at 20% 0%, rgba(255, 255, 255, 0.05), transparent 55%),
+    linear-gradient(180deg, #171c24 0%, #10141a 52%, #0c0f14 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.75),
+    0 24px 64px rgba(0, 0, 0, 0.65);
+}
+
+/* Recessed CRT glass display */
+.crt-screen {
+  position: relative;
+  background:
+    radial-gradient(ellipse at 50% 45%, #0c1416 0%, #05080a 85%);
+  box-shadow:
+    inset 0 0 32px rgba(0, 0, 0, 0.92),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.crt-screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(255, 255, 255, 0.025) 0px,
+    rgba(255, 255, 255, 0.025) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  border-radius: inherit;
+}
+
+/* Tactile machined rotary dial */
+.rotary-knob {
+  background:
+    radial-gradient(circle at 35% 30%, #2d3542 0%, #171c24 58%, #0d1015 100%);
+  box-shadow:
+    0 14px 30px rgba(0, 0, 0, 0.7),
+    inset 0 2px 3px rgba(255, 255, 255, 0.14),
+    inset 0 -4px 8px rgba(0, 0, 0, 0.85);
+}
+
+/* Industrial hardware button */
+.hw-btn {
+  background: linear-gradient(180deg, #232a35 0%, #161b23 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 2px 6px rgba(0, 0, 0, 0.55);
+  transition: transform 0.08s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.hw-btn:active {
+  transform: translateY(1px);
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.65);
+}
+
+/* Subtle speaker grille dots */
+.speaker-grille {
+  background-image: radial-gradient(rgba(0, 0, 0, 0.72) 1.3px, transparent 1.3px);
+  background-size: 6px 6px;
+}
+
+/* Custom sleek range slider */
+input[type="range"].tuner-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 999px;
+  background: #0d1117;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+input[type="range"].tuner-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  background: #f59e0b;
+  border: 1px solid #fef3c7;
+  box-shadow: 0 0 10px rgba(245, 158, 11, 0.55);
+  cursor: pointer;
+}
+
+@keyframes cursorBlink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+.typewriter-cursor {
+  animation: cursorBlink 0.9s step-end infinite;
+}
