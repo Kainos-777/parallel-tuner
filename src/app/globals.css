@@ -1,6 +1,8 @@
 @import "tailwindcss";
 
 :root {
+  --font-sans: "Space Grotesk", "Noto Sans KR", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
   --chassis-bg: #0b0d10;
   --chassis-panel: #14181f;
   --chassis-elevated: #1c222b;
